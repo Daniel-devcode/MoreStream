@@ -31,13 +31,16 @@ export default function Details() {
       </button>
 
       {/* Hero Section */}
-      <div className="relative h-[60vh] md:h-[70vh] w-full">
+      <div className="relative h-[60vh] md:h-[70vh] w-full bg-black/50">
         <div className="absolute inset-0">
-          <img 
-            src={item.bannerImage} 
-            alt={item.title} 
-            className="w-full h-full object-cover"
-          />
+          {item.bannerImage && (
+            <img 
+              referrerPolicy="no-referrer"
+              src={item.bannerImage} 
+              alt={item.title} 
+              className="w-full h-full object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-bg-base via-bg-base/80 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r from-bg-base/90 via-bg-base/40 to-transparent" />
         </div>
@@ -90,8 +93,12 @@ export default function Details() {
               <div className="space-y-4">
                 {[...Array(3)].map((_, i) => (
                   <div key={i} className="flex flex-col sm:flex-row gap-4 p-4 rounded-2xl glass-panel hover:bg-white/5 cursor-pointer transition-colors group">
-                    <div className="w-full sm:w-40 aspect-video bg-white/5 rounded-lg relative overflow-hidden flex-shrink-0">
-                      <img src={item.coverImage} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" />
+                    <div className="w-full sm:w-40 aspect-video bg-white/5 rounded-lg relative overflow-hidden flex-shrink-0 flex items-center justify-center">
+                      {item.coverImage ? (
+                        <img referrerPolicy="no-referrer" src={item.coverImage} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" />
+                      ) : (
+                        <span className="text-white/20 font-bold uppercase">{item.title.charAt(0)}</span>
+                      )}
                       <div className="absolute inset-0 flex items-center justify-center">
                         <Play className="w-8 h-8 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>

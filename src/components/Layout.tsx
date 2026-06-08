@@ -189,7 +189,7 @@ export default function Layout() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 md:ml-20 lg:ml-64 relative min-h-screen flex flex-col justify-between">
+      <main className="flex-1 min-w-0 md:ml-20 lg:ml-64 relative min-h-screen flex flex-col justify-between overflow-x-hidden">
         <div className="flex-grow">
           <Outlet />
         </div>

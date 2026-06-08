@@ -24,6 +24,7 @@ export default function Player() {
   const [volume, setVolume] = useState(1);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [hasError, setHasError] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const volumeRef = useRef<HTMLDivElement>(null);
@@ -47,7 +48,6 @@ export default function Player() {
       if (playPromise !== undefined) {
         playPromise.catch((error) => {
           if (error.name !== 'AbortError') {
-            console.error("Playback prevented:", error);
             setIsPlaying(false);
           }
         });
@@ -128,18 +128,35 @@ export default function Player() {
     <div className="fixed inset-0 z-[100] bg-black text-white flex flex-col group">
       {/* Video Area */}
       <div className="flex-1 relative flex items-center justify-center bg-black">
-        <video 
-          key={content?.id || 'fallback'}
-          ref={videoRef}
-          className="absolute inset-0 w-full h-full object-contain"
-          src={content?.videoUrl || "https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"}
-          poster={content?.bannerImage}
-          autoPlay
-          onEnded={() => setIsPlaying(false)}
-          onClick={togglePlay}
-        >
-          Seu navegador não suporta a tag de vídeo.
-        </video>
+        {content?.videoUrl && !hasError ? (
+          <video 
+            key={content?.id || 'fallback'}
+            ref={videoRef}
+            className="absolute inset-0 w-full h-full object-contain"
+            src={content?.videoUrl}
+            poster={content?.bannerImage || content?.coverImage}
+            autoPlay
+            onEnded={() => setIsPlaying(false)}
+            onClick={togglePlay}
+            onError={() => {
+              setHasError(true);
+            }}
+          >
+            Seu navegador não suporta a tag de vídeo.
+          </video>
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/90 p-6 text-center">
+             <div className="w-16 h-16 mb-4 text-white/50 animate-pulse">
+               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-full h-full">
+                 <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+               </svg>
+             </div>
+             <h2 className="text-2xl font-semibold mb-2">Conteúdo Indisponível</h2>
+             <p className="text-gray-400 max-w-md">
+               No momento, o vídeo oficial não está disponível no catálogo com esse link.
+             </p>
+          </div>
+        )}
 
         {/* Controls Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-6 pointer-events-none">

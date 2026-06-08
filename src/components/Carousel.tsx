@@ -21,21 +21,21 @@ export default function Carousel({ title, items }: CarouselProps) {
 
   return (
     <div className="relative group">
-      <h2 className="text-xl md:text-2xl font-serif font-medium mb-4 pl-2 border-l-4 border-brand">
+      <h2 className="text-xl md:text-2xl font-serif font-medium mb-4 ml-4 md:ml-12 pl-2 border-l-4 border-brand">
         {title}
       </h2>
       
-      <div className="relative">
+      <div className="relative group">
         <button 
           onClick={() => scroll('left')}
-          className="absolute -left-4 md:-left-8 top-1/2 -translate-y-1/2 z-40 bg-black/50 p-2 md:p-3 rounded-full backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-brand text-white hidden md:block"
+          className="absolute left-2 md:left-4 top-1/2 -translate-y-[60%] z-50 w-10 h-10 bg-black/50 hover:bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 hidden md:flex border border-white/10"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-6 h-6 text-white" />
         </button>
         
         <div 
           ref={scrollRef}
-          className="flex gap-4 md:gap-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory py-4 px-2"
+          className="flex gap-4 md:gap-4 overflow-x-auto hide-scrollbar snap-x snap-mandatory px-4 md:px-12 pb-4 pt-2"
         >
           {items.length === 0 ? (
             <div className="w-full flex items-center justify-center py-10 text-text-secondary/50 italic text-sm">
@@ -45,7 +45,7 @@ export default function Carousel({ title, items }: CarouselProps) {
             items.map((item, i) => (
               <motion.div 
                 key={`${item.id}-${i}`}
-                className="snap-start flex-shrink-0 w-[140px] md:w-[200px]"
+                className="snap-start flex-shrink-0 w-[140px] md:w-[220px]"
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -59,9 +59,9 @@ export default function Carousel({ title, items }: CarouselProps) {
 
         <button 
           onClick={() => scroll('right')}
-          className="absolute -right-4 md:-right-8 top-1/2 -translate-y-1/2 z-40 bg-black/50 p-2 md:p-3 rounded-full backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-brand text-white hidden md:block"
+          className="absolute right-2 md:right-4 top-1/2 -translate-y-[60%] z-50 w-10 h-10 bg-black/50 hover:bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 hidden md:flex border border-white/10"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-6 h-6 text-white" />
         </button>
       </div>
     </div>

@@ -205,8 +205,8 @@ export default function Footer() {
 
   return (
     <>
-      <footer id="app-footer" className="w-full bg-black/60 border-t border-white/5 py-12 px-6 md:px-12 mt-16 text-text-secondary select-none">
-        <div className="max-w-6xl mx-auto flex flex-col gap-8">
+      <footer id="app-footer" className="w-full bg-black/60 border-t border-white/5 py-12 px-6 md:px-12 mt-auto text-text-secondary select-none">
+        <div className="w-full flex flex-col gap-8">
           
           {/* Contact info / Questions */}
           <div className="text-sm">
@@ -280,6 +280,10 @@ export default function Footer() {
               <span>{t.region}</span>
               <span className="w-1 h-1 rounded-full bg-white/20"></span>
               <span>&copy; {new Date().getFullYear()}</span>
+              <span className="w-1 h-1 rounded-full bg-white/20 mx-1"></span>
+              <a href="/admin/login" className="hover:text-brand transition-colors text-[10px] uppercase tracking-wider">
+                Admin Area
+              </a>
             </div>
             <p className="text-[10px] text-text-secondary max-w-xl leading-relaxed font-sans">
               {t.recaptcha}

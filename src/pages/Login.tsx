@@ -37,6 +37,14 @@ export default function Login() {
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
+    
+    // Check if it's the admin hardcoded login
+    if (email.trim().toLowerCase() === 'admin' && password === 'admin123') {
+      localStorage.setItem('isAdmin', 'true');
+      navigate('/admin/dashboard');
+      return;
+    }
+    
     setLoading(true);
     
     try {
@@ -241,13 +249,13 @@ export default function Login() {
                 <div className="relative">
                   <input 
                     required
-                    type="email" 
+                    type="text" 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     onFocus={() => setShowEmailHistory(true)}
                     onBlur={() => setTimeout(() => setShowEmailHistory(false), 200)}
                     className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors relative z-10"
-                    placeholder="seu@exemplo.com"
+                    placeholder="seu@exemplo.com ou admin"
                   />
                   {showEmailHistory && emailHistory.length > 0 && !email && (
                     <div className="absolute top-full left-0 w-full mt-2 bg-[#1a1a1a] border border-white/10 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl z-50">

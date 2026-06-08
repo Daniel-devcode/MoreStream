@@ -22,12 +22,15 @@ export default function Home() {
       {/* Hero Banner */}
       {featured && (
       <div className="relative h-[70vh] md:h-[85vh] w-full">
-        <div className="absolute inset-0">
-          <img 
-            src={featured.bannerImage} 
-            alt={featured.title} 
-            className="w-full h-full object-cover"
-          />
+        <div className="absolute inset-0 bg-black/50">
+          {featured.bannerImage && (
+            <img 
+              referrerPolicy="no-referrer"
+              src={featured.bannerImage} 
+              alt={featured.title} 
+              className="w-full h-full object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-bg-base via-bg-base/60 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r from-bg-base via-bg-base/40 to-transparent" />
         </div>
@@ -67,7 +70,7 @@ export default function Home() {
       )}
 
       {/* Carousels */}
-      <div className={`px-4 md:px-12 space-y-12 ${featured ? '-mt-10 relative z-10' : 'pt-24'}`}>
+      <div className={`space-y-12 ${featured ? '-mt-10 relative z-10' : 'pt-24'}`}>
         {continueList.length > 0 && (
           <Carousel title="Continuar Assistindo" items={continueList} />
         )}

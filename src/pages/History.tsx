@@ -32,7 +32,13 @@ export default function History() {
           {history.map(item => (
             <Link to={`/title/${item.id}`} key={item.id} className="flex gap-4 p-4 glass-panel rounded-xl hover:bg-white/5 transition-colors group">
               <div className="w-32 aspect-video rounded-lg overflow-hidden relative shrink-0">
-                <img src={item.bannerImage || item.coverImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="w-full h-full bg-white/5 flex items-center justify-center">
+                  {(item.bannerImage || item.coverImage) ? (
+                    <img referrerPolicy="no-referrer" src={item.bannerImage || item.coverImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ) : (
+                    <span className="text-white/20 font-bold text-2xl uppercase">{item.title.charAt(0)}</span>
+                  )}
+                </div>
               </div>
               <div className="flex flex-col justify-center">
                 <h3 className="font-medium text-lg mb-1 group-hover:text-brand transition-colors">{item.title}</h3>

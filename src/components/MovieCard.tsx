@@ -4,12 +4,17 @@ import { ContentItem } from '../lib/mockData';
 export default function MovieCard({ item }: { item: ContentItem }) {
   return (
     <Link to={`/title/${item.id}`} className="block group w-full">
-      <div className="aspect-[2/3] rounded-xl overflow-hidden mb-3 relative shadow-lg shadow-black/40 bg-white/5">
-        <img 
-          src={item.coverImage} 
-          alt={item.title} 
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-        />
+      <div className="aspect-[2/3] rounded-xl overflow-hidden mb-3 relative shadow-lg shadow-black/40 bg-white/5 flex items-center justify-center">
+        {item.coverImage ? (
+          <img 
+            src={item.coverImage} 
+            alt={item.title} 
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          />
+        ) : (
+          <span className="text-white/20 text-4xl font-bold uppercase tracking-wider">{item.title.charAt(0)}</span>
+        )}
         {/* Hover Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
           <div className="flex justify-between items-center mb-1">

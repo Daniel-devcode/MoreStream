@@ -17,6 +17,8 @@ import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import History from './pages/History';
 import UpdatePassword from './pages/UpdatePassword';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
 
 function PageTransition({ children }: { children: React.ReactNode }) {
   return (
@@ -40,6 +42,9 @@ function AnimatedRoutes() {
       <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
       <Route path="/signup" element={<PageTransition><Signup /></PageTransition>} />
       <Route path="/update-password" element={<PageTransition><UpdatePassword /></PageTransition>} />
+      <Route path="/admin/login" element={<PageTransition><AdminLogin /></PageTransition>} />
+      <Route path="/admin/dashboard" element={<PageTransition><AdminDashboard /></PageTransition>} />
+      <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
       
       <Route element={<Layout />}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />

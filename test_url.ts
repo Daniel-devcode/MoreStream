@@ -1,1 +1,3 @@
-try { new URL('https://sb_publishable_REZI.supabase.co') } catch(err) { console.error('Error!', err.message) }
+const urlStr = "https://tnlxenhhjmejzriczmsb.supabase.co/rest/v1/";
+const urlObj = new URL(urlStr);
+console.log("origin:", urlObj.origin);

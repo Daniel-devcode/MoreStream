@@ -231,7 +231,7 @@ export default function Profile() {
               {realContinueWatching.slice(0, 6).map(item => (
                 <Link to={`/play/${item.id}`} key={item.id} className="block group">
                   <div className="aspect-video rounded-xl overflow-hidden relative mb-2">
-                    <img src={item.bannerImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <img referrerPolicy="no-referrer" src={item.bannerImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20">
                       <div className="h-full bg-brand" style={{ width: `${Math.random() * 60 + 20}%` }}></div>
                     </div>
@@ -251,8 +251,12 @@ export default function Profile() {
               {realMyList.length === 0 && <p className="text-text-secondary text-sm md:col-span-4">Sua lista está vazia.</p>}
               {realMyList.slice(0, 8).map(item => (
                 <Link to={`/title/${item.id}`} key={item.id} className="block group">
-                  <div className="aspect-[2/3] rounded-lg overflow-hidden relative mb-2">
-                    <img src={item.coverImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="aspect-[2/3] rounded-lg overflow-hidden relative mb-2 bg-white/5 flex items-center justify-center">
+                    {item.coverImage ? (
+                      <img referrerPolicy="no-referrer" src={item.coverImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <span className="text-white/20 font-bold uppercase">{item.title.charAt(0)}</span>
+                    )}
                   </div>
                   <h4 className="text-xs font-medium truncate text-text-secondary group-hover:text-white">{item.title}</h4>
                 </Link>
